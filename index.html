@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vanguard Citadel</title>
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#050505" />
+    <script>
+      // Clear out any conflicting or stale service workers and caches to prevent 404 chunk mismatch errors
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+          for (let registration of registrations) {
+            registration.unregister().then(() => {
+              console.log('Unregistered service worker to fix 404');
+            });
+          }
+        }).catch(err => console.warn('SW unregister error:', err));
+      }
+      if ('caches' in window) {
+        caches.keys().then(names => {
+          for (let name of names) {
+            caches.delete(name);
+          }
+        }).catch(err => console.warn('Cache clear error:', err));
+      }
+    </script>
   </head>
   <body class="bg-black">
     <div id="root"></div>

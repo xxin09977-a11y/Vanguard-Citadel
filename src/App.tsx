@@ -17,7 +17,8 @@ import {
   ChevronDown,
   Trash,
   Sun,
-  Moon
+  Moon,
+  Activity
 } from 'lucide-react';
 
 // --- TYPES & INTERFACES ---
@@ -549,6 +550,122 @@ const OFF_LINE_WISDOM: Quote[] = [
   }
 ];
 
+const MM_QUOTES: Record<number, string> = {
+  4: "“မိမိကိုယ်ကို မထိန်းချုပ်နိုင်သောသူသည် မည်သည့်အခါမှ လွတ်လပ်သူမဖြစ်နိုင်။” — အီပစ်တက်တပ်စ်",
+  6: "“လူ၏စိတ်ဝိညာဉ်သည် သူတွေးတောသော အတွေးတို့၏ အရောင်အသွေးအတိုင်း ဖြစ်လာသည်။” — မားကပ်စ် အော်ရီလီယပ်စ်၊ မက်ဒီတေးရှင်း",
+  7: "“ပြုလုပ်အပ်သော အမှုကိစ္စကို ယနေ့ပင် အားတက်သရော ပြုလုပ်ပါ။ မနက်ဖြန် သေမင်းလာမည်ကို မည်သူသိနိုင်မည်နည်း။” — ဘဒ္ဒေကရတ္တသုတ်",
+  8: "“ကျွန်ုပ်တို့သည် လက်တွေ့ဘဝထက် စိတ်ကူးအတွေးထဲတွင် ပိုမိုခံစားရလေ့ရှိသည်။” — ဆီနီကာ၊ စာထုပ်များ",
+  9: "“ဝီရိယရှိခြင်း၊ နိုးကြားခြင်း၊ စည်းကမ်းရှိခြင်းနှင့် မိမိကိုယ်ကို ထိန်းချုပ်ခြင်းတို့ဖြင့် ပညာရှိသည် မည်သည့်ရေလွှမ်းမိုးမှုမျှ မဖျက်ဆီးနိုင်သော ကျွန်းတစ်ကျွန်းကို တည်ဆောက်သင့်သည်။” — ဓမ္မပဒ ၂၅",
+  10: "“ပြင်ပအရာတစ်ခုခုကြောင့် သင်စိတ်အနှောင့်အယှက်ဖြစ်ရပါက ၎င်းသည် ထိုအရာကြောင့်မဟုတ်ဘဲ ၎င်းအပေါ် သင့်အကဲဖြတ်မှုကြောင့်သာဖြစ်သည်။” — မားကပ်စ် အော်ရီလီယပ်စ်",
+  12: "“သင့်ကို ပိုမိုကောင်းမွန်လာစေမည့် လူမျိုးများနှင့်သာ ပေါင်းသင်းပါ။” — ဆီနီကာ",
+  13: "“သူတစ်ပါး၏ အပြစ်ကို မရှာပါနှင့်၊ သူတစ်ပါး ပျက်ကွက်မှုများကို မကြည့်ပါနှင့်။ မိမိကိုယ်တိုင် ပြုပြီး၊ မပြုပြီးသော အမှုများကိုသာ ကြည့်ပါ။” — ဓမ္မပဒ ၅၀",
+  14: "“ပထမဦးစွာ သင်မည်သူဖြစ်ချင်သလဲဆိုသည်ကို ကိုယ့်ကိုယ်ကိုယ်ပြောပါ၊ ထို့နောက် လုပ်ဆောင်သင့်သည်များကို လုပ်ပါ။” — အီပစ်တက်တပ်စ်",
+  16: "“မသိနားမလည်ခြင်းသည် ကြောက်ရွံ့ခြင်း၏ အကြောင်းရင်းဖြစ်၏။” — ဆီနီကာ",
+  17: "“သူတစ်ပါး၏ အပြစ်များကို မကြည့်ဘဲ မိမိ၏ ကြိုးစားအားထုတ်မှုများကိုသာ အာရုံစိုက်ပါ။” — ဗုဒ္ဓ၊ ဓမ္မပဒ ၅၀",
+  18: "“ပြင်ပဖြစ်ရပ်များကို မဟုတ်ဘဲ သင့်စိတ်ကို သင်ထိန်းချုပ်နိုင်သည်။ ဒါကိုသိလျှင် သင်ခွန်အားကို တွေ့လိမ့်မည်။” — မားကပ်စ် အော်ရီလီယပ်စ်",
+  19: "“မိမိသည်သာ မိမိ၏ ကိုးကွယ်ရာဖြစ်၏။ အခြားမည်သူသည် ကိုးကွယ်ရာ ဖြစ်နိုင်အံ့နည်း။ မိမိကိုယ်ကို ကောင်းစွာဆုံးမပြီးက ခဲယဉ်းစွာရနိုင်သော ကိုးကွယ်ရာကို ရရှိသည်။” — ဓမ္မပဒ ၁၆၀",
+  20: "“ကာယလေ့ကျင့်ခန်းက ခန္ဓာကိုယ်ကို သန်မာစေသလို၊ အခက်အခဲများက စိတ်ကို ခိုင်မာစေသည်။” — ဆီနီကာ",
+  22: "“ချမ်းသာကြွယ်ဝခြင်းသည် ပိုင်ဆိုင်မှုများစွာရှိခြင်း မဟုတ်ဘဲ လိုအင်ဆန္ဒနည်းပါးခြင်းသာ ဖြစ်သည်။” — အီပစ်တက်တပ်စ်",
+  23: "“ပျော်ရွှင်မှုဆီသို့ သွားသောလမ်းမရှိပါ၊ ပျော်ရွှင်မှုကိုယ်တိုင်ကသာ လမ်းဖြစ်ပါသည်။” — ဗုဒ္ဓ",
+  24: "“ကျောက်မျက်ရတနာကို ပွတ်တိုက်ခြင်းမရှိဘဲ မချောမွေ့နိုင်သလို၊ လူတစ်ဦးကိုလည်း စမ်းသပ်မှုများမရှိဘဲ မပြည့်စုံစေနိုင်ပါ။” — ဆီနီကာ",
+  25: "“မမေ့မလျော့သော သတိတရား၌ မွေ့လျော်ပါ! သင်၏ အတွေးများကို ကောင်းစွာ စောင့်ရှောက်ပါ!” — ဓမ္မပဒ ၃၂၇",
+  26: "“ချက်ချင်း စတင်နေထိုင်ပါ၊ ဖြတ်သန်းရသော နေ့ရက်တိုင်းကို ဘဝသစ်တစ်ခုကဲ့သို့ မှတ်ယူပါ။” — ဆီနီကာ",
+  27: "“ငြိမ်းချမ်းသောစိတ်သည်သာ အမွန်မြတ်ဆုံးသော ချမ်းသာကြွယ်ဝမှု ဖြစ်သည်။” — သုတ္တနိပါတ်",
+  28: "“စွန့်လွှတ်စတေးခြင်းက ကျွန်ုပ်တို့ကို ပေါ့ပါးစေပြီး အလိုလိုက်ခြင်းက လေးလံစေသည်။” — ဆီနီကာ",
+  29: "“အနှစ်မရှိသော စကားလုံးတစ်ထောင်ထက် စိတ်ငြိမ်းချမ်းစေသော စကားတစ်လုံးသည် သာလွန်ဆန်းကြယ်၏။” — ဓမ္မပဒ ၁၀၀",
+  30: "“ပြင်ဆင်မှုနှင့် အခွင့်အလမ်း ဆုံတွေ့သောအခါ ကံကောင်းခြင်း စတင်သည်။” — ဆီနီကာ",
+  31: "“ဆင်းရဲခြင်း၏ အရင်းအမြစ်မှာ တွယ်တာစွဲလမ်းခြင်း ဖြစ်သည်။” — ဗုဒ္ဓ",
+  32: "“မည်သည့်ဆိပ်ကမ်းသို့ ဦးတည်ရမည်ကို မသိလျှင် မည်သည့်လေသည်မျှ အဆင်မပြေနိုင်ပါ။” — ဆီနီကာ",
+  33: "“မိမိကိုယ်ကို ထိန်းချုပ်ခြင်း၊ ရောင့်ရဲခြင်းနှင့် သန့်ရှင်းခြင်းသည် ကြီးမြတ်သော ပျော်ရွှင်မှု၏ မြစ်ဖျားခံရာ ဖြစ်သည်။” — ဗုဒ္ဓ",
+  34: "“သင့်စိတ်ရိုင်းများကို ထိန်းချုပ်ပါ၊ ထိုသို့မဟုတ်လျှင် ၎င်းတို့က သင့်ကို ထိန်းချုပ်လိမ့်မည်။” — အီပစ်တက်တပ်စ်",
+  36: "“မိမိတွင်မရှိသောအရာအတွက် မပူဆွေးဘဲ၊ ရှိသောအရာအတွက် ဝမ်းမြောက်တတ်သူသည် ပညာရှိဖြစ်၏။” — အီပစ်တက်တပ်စ်",
+  37: "“ငြိမ်းချမ်းမှုသည် သင့်အတွင်းစိတ်မှ လာသည်။ အပြင်၌ မရှာပါနှင့်။” — ဗုဒ္ဓ",
+  38: "“ကျွန်ုပ်တို့သည် ဖြစ်ရပ်အမှန်များကြောင့် မဟုတ်ဘဲ ၎င်းတို့အပေါ် သင့်အမြင်ကြောင့် စိုးရိမ်ပူပန်ကြခြင်းဖြစ်သည်။” — အီပစ်တက်တပ်စ်",
+  39: "“ငြိမ်သက်သောစိတ်ဖြင့် ထွက်သက်ဝင်သက်ကို နားထောင်ပါ၊ သက်ပြင်းချတိုင်း အတိတ်ကို ပယ်ခွာပြီး အသက်ရှူတိုင်း ဘဝသစ်သို့ လှမ်းဝင်ခြင်းဖြစ်သည်။” — ဇင်ပုံပြင်",
+  40: "“အခက်အခဲများကြောင့် ကျွန်ုပ်တို့ မဝံ့မရဲဖြစ်ရခြင်း မဟုတ်ပါ၊ ကျွန်ုပ်တို့ မဝံ့မရဲဖြစ်ခြင်းကြောင့်သာ အရာရာ ခက်ခဲနေခြင်းဖြစ်သည်။” — ဆီနီကာ",
+  41: "“တောင်သည် လေဒဏ်ကြောင့် မလှုပ်သကဲ့သို့ ပညာရှိတို့သည် ချီးမွမ်းခြင်းနှင့် ကဲ့ရဲ့ခြင်းတို့ကြောင့် မတုန်လှုပ်ကြပေ။” — ဓမ္မပဒ ၈၁",
+  42: "“အချိန်ဆုံးရှုံးခြင်းထက် ပိုမိုပြင်းထန်သော ဆုံးရှုံးမှု မရှိသင့်ပါ။” — ဇီနို",
+  43: "“ကိုယ်နှုတ်နှလုံး သုံးပါးလုံး ငြိမ်သက်အေးချမ်းသူသည် အလင်းတရားနှင့် ပြည့်စုံသူ ဖြစ်သည်။” — ဗုဒ္ဓ",
+  44: "“အကောင်းဆုံး လက်စားချေခြင်းမှာ သင့်ကိုစော်ကားသူနှင့် မတူအောင် နေထိုင်ခြင်းဖြစ်သည်။” — မားကပ်စ် အော်ရီလီယပ်စ်",
+  45: "“ရရှိထားသောအရာကို အထင်မကြီးပါနှင့်၊ သူတစ်ပါးကို မနာလိုမဖြစ်ပါနှင့်။ မနာလိုသူသည် စိတ်ငြိမ်းချမ်းမှုကို မရနိုင်ပါ။” — ဓမ္မပဒ ၃၆၅",
+  46: "“မိမိကိုယ်ကို ထိန်းချုပ်နိုင်သူသည် အင်အားအကြီးမားဆုံးသောသူ ဖြစ်သည်။” — ဆီနီကာ",
+  47: "“ကောင်းစွာယဉ်ကျေးသော စိတ်သည် ချမ်းသာကို ဆောင်တတ်၏။” — ဓမ္မပဒ ၃၅",
+  48: "“နောင်လာမည့် ကံဆိုးမှုများကို ကြိုတင်စိုးရိမ်ခြင်းထက် မိုက်မဲသော အရာမရှိပါ။” — ဆီနီကာ",
+  49: "“ဒေါသကို မေတ္တာဖြင့် အောင်နိုင်ရာ၏။ မကောင်းမှုကို ကောင်းမှုဖြင့် အောင်နိုင်ရာ၏။” — ဓမ္မပဒ ၂၂၃",
+  50: "“ပစ္စုပ္ပန်အခိုက်အတန့်ကို ရိုသေတန်ဖိုးထားထိုက်သော သန့်ရှင်းသည့် ကျောင်းတော်ကြီးသဖွယ် တန်ဖိုးထားရမည်။” — မားကပ်စ် အော်ရီလီယပ်စ်",
+  51: "“စိတ်ကို အနုစိတ်စောင့်ကြည့်သောအခါ တိမ်တိုက်များကင်းစင်ပြီး ပညာအလင်း ထွန်းပလာမည်။” — ဇင်ဆရာကြီး",
+  52: "“ကျွန်ုပ်တို့သည် အနာဂတ်၏ ကာမဂုဏ်သာယာမှုများနောက်သို့ အလွန်အမင်း လိုက်ပါမိတတ်ကြသည်။” — ဆီနီကာ"
+};
+
+const MM_FACTS: Record<number, string> = {
+  4: "ကိုယ်ပိုင်အာရုံကြောစနစ် ထိန်းညှိခြင်း - ဆန္ဒအလျောက် မိမိစိတ်ကို ထိန်းချုပ်ခြင်းက နှလုံးခုန်နှုန်းပြောင်းလဲမှု (HRV) ကို အကောင်းဆုံးဖြစ်စေကာ ဖိစီးမှုခံနိုင်ရည်ကို မြှင့်တင်ပေးပြီး ကော်တီဇောဟော်မုန်းကို လျှော့ချပေးသည်။",
+  6: "Hebbian Theory Reinforcement - အသုံးမပြုသော အပျက်သဘောဆောင်သည့် အတွေးပုံစံများကို ဖယ်ရှားပေးပြီး သာယာသော လမ်းကြောင်းများကို ပိုမိုခိုင်မာလာစေသည်။",
+  7: "Temporal Discounting Recalibration - ရေတိုသာယာမှုကို စွန့်လွှတ်ပြီး ရေရှည်ရွေးချယ်မှုများကို တန်ဖိုးထားခြင်းက ဦးနှောက်ရှေ့ပိုင်းဝက် ကွန်ရက်များကို မြှင့်တင်ပေးသည်။",
+  8: "Amygdala Downregulation - တကယ့်ခြိမ်းခြောက်မှုနှင့် စိတ်ကူးအတွေးများကို ခွဲခြားသိမြင်ခြင်းက လင်းဘစ်စနစ်ကို ငြိမ်သက်စေပြီး ဖိစီးမှုဟော်မုန်းကို လျှော့ချပေးသည်။",
+  9: "Hippocampal Neurogenesis - ပြင်းထန်သော စိတ်ပိုင်းဆိုင်ရာ စည်းကမ်းတရားက အာရုံကြောဆဲလ်သစ်များ ဖြစ်ထွန်းမှုကို အားပေးပြီး မှတ်ဉာဏ်ထိန်းသိမ်းမှုကို တိုးတက်စေသည်။",
+  10: "Prefrontal-Amygdala Coupling - ဆိုးရွားသော စိတ်လှုပ်ရှားမှုများကို အပြုသဘောပြန်လည်အဓိပ္ပာယ်ဖွင့်ခြင်းဖြင့် စိတ်ခံစားမှု သန္ဓေများကို လျှော့ချပေးသည်။",
+  12: "Mirror Neuron System Tuning - စံပြလုပ်ဖော်ကိုင်ဖက်များနှင့် အတူရှိခြင်းက မိမိဦးနှောက်ရှိ Mirror Neuron များအား တက်ကြွစေပြီး ၎င်းတို့၏ စည်းကမ်းကို အတုယူစေသည်။",
+  13: "Insular Cortex Mastery - စိတ်ကို အတွင်းဘက်သို့ လှည့်ပေးခြင်းဖြင့် မိမိကိုယ်ကို သိရှိနိုးကြားမှုကို တိုးတက်စေပြီး ခိုင်မာသော တာဝန်ယူစိတ်ကို ဖြစ်ပေါ်စေသည်။",
+  14: "Reticular Activating System (RAS) Calibration - ရည်မှန်းချက်များကို ပြတ်သားစွာ သတ်မှတ်ခြင်းက ဦးနှောက်မှ မိမိနှင့်ကိုက်ညီသော အခွင့်အလမ်းကောင်းများကို စစ်ထုတ်ရယူစေသည်။",
+  16: "Orbitofrontal Cortex Execution - ကြောက်ရွံ့မှုများအပေါ် အကျိုးသင့်အကြောင်းသင့် ဆန်းစစ်ခြင်းက ဦးနှောက်စနစ်၏ လျှို့ဝှက်တုံ့ပြန်ချက်များကို လျှော့ချပေးသည်။",
+  17: "Fronto-parietal Network Stabilization - လူမှုရေးပြိုင်ဆိုင်မှုများကို စွန့်လွှတ်ခြင်းက ဦးနှောက်၏ ရှေ့ပိုင်းစွမ်းအင်များကို သက်သာစေပြီး အာရုံစူးစိုက်မှုကို ကောင်းမွန်စေသည်။",
+  18: "Striatal Striatum Activity - မိမိကိုယ်ကို ထိန်းချုပ်နိုင်စွမ်းရှိခြင်းသည် စွမ်းဆောင်ရည်မြင့်မားသော စိတ်ဓာတ်နှင့် ခံနိုင်ရည်ကို တိုးတက်စေသည်။",
+  19: "HPA Axis Stabilization - စနစ်တကျ မိမိကိုယ်ကိုယ် ထိန်းချုပ်ခြင်းက ခန္ဓာကိုယ်ကို ဖိစီးမှုဒဏ်မှ ကာကွယ်ပေးပြီး ကော်တီဇောနှင့် အက်ဒရီနယ်လင်ဟော်မုန်းကို တည်ငြိမ်စေသည်။",
+  20: "BDNF Up-regulation - စိတ်ပိုင်းဆိုင်ရာ စိန်ခေါ်မှုများကို မိမိဆန္ဒအလျောက် လက်ခံခြင်းက ဦးနှောက်ဆဲလ်များ ရှင်သန်ပျော့ပျောင်းမှုကို အားပေးသည်။",
+  22: "Dopamine Receptor Density - အာရုံခံစားမှု နောက်သို့ အစဉ်တစိုက်မလိုက်ခြင်းက Dopamine Receptor များသိပ်သည်းမှုကို မြင့်မားစေပြီး ရိုးရှင်းသောအရာများမှ ပျော်ရွှင်မှုရရှိစေသည်။",
+  23: "Serotonergic Circuit Optimization - ပစ္စုပ္ပန်အခိုက်အတန့်ကို အာရုံစိုက်ခြင်းက ဦးနှောက်ရှေ့ပိုင်းရှိ Serotonin ကို မြှင့်တင်ပေးပြီး စိတ်ခံစားမှုကို တည်ငြိမ်စေသည်။",
+  24: "Myelin Sheaths အား မြှင့်တင်ပေးခြင်း - ထပ်ခါတလဲလဲ စိန်ခေါ်မှုများကို ဖြတ်သန်းခြင်းက အာရုံကြောချိတ်ဆက်မှုများ၏ ပြေးနှုန်းကို ပိုမိုမြန်ဆန်သွက်လက်စေသည်။",
+  25: "Salience Network Optimization - လေလွင့်နေသော အတွေးများကို ထိန်းချုပ်ခြင်းက ဦးနှောက်ရှေ့ပိုင်းနှင့် ဆက်သွယ်မှုကို ပိုမိုကောင်းမွန်စေသည်။",
+  26: "Basal Ganglia Efficiency - ပစ္စုပ္ပန်ကိုသာ အပိုင်းလိုက်ဖြတ်၍ ကြည့်ခြင်းက ဦးနှောက်၏ ဝန်ထုပ်ဝန်ပိုးကို လျှော့ချပေးပြီး စွမ်းဆောင်ရည်ကောင်းများ ဖြစ်ပေါ်စေသည်။",
+  27: "Alpha Brainwave Coherence - စိတ်ငြိမ်သက်မှုသည် ဖန်တီးမှုစွမ်းရည်နှင့် စိတ်အနားရမှုကို ဖြစ်စေသော 8-12Hz Alphaလှိုင်းများ ထွက်ပေါ်စေသည်။",
+  28: "Beta-Endorphin Release - ချက်ချင်းသော သာယာမှုအပေါ် စည်းကမ်းဖြင့် ထိန်းချုပ်ခြင်းက သဘာဝအရ သာယာမှုနှင့် ခံနိုင်ရည်ကို ဖြစ်စေသည်။",
+  29: "Parasympathetic Nervous System Shift - စိတ်ငြိမ်းချမ်းမှု ရရှိလာခြင်းက နှလုံးခုန်နှုန်းကို ညီမျှစေပြီး သွေးဖိအားကို လျှော့ချပေးသည်။",
+  30: "Cognitive Flexibility Enhancement - စိတ်ကျန်းမာသန်စွမ်းမှုကို ထိန်းသိမ်းခြင်းက သတင်းအချက်အလက်သစ်များကို လျင်မြန်စွာ ပေါင်းစပ်တွေးခေါ်နိုင်စေသည်။",
+  31: "Reward Prediction Error Mechanics - မျှော်လင့်ချက်များအပေါ် စိတ်ခံစားမှုအား လျှော့ချခြင်းက စိတ်ပျက်အားလျော့လွယ်ခြင်းမှ ကာကွယ်ပေးသည်။",
+  32: "DLPFC Focus - အလွန်ပြတ်သားသော ရည်မှန်းချက်ရှိခြင်းက ဦးနှောက်အား အာရုံလွင့်ပျံ့စေသည့် အရာများကို အလိုအလျောက် လျစ်လျူရှုစေသည်။",
+  33: "Dentate Gyrus ရှိ Neurogenesis - သန့်ရှင်းစနစ်ကျသော ပတ်ဝန်းကျင်တွင် နေထိုင်ခြင်းက ဦးနှောက်အာရုံကြောဆဲလ်အသစ်များ ရှင်သန်ကြီးထွားမှုကို အားပေးသည်။",
+  34: "Limbic System Balance - စိတ်ခံစားချက်များကို စဉ်ဆက်မပြတ် စောင့်ကြည့်ခြင်းက အကျိုးသင့်အကြောင်းသင့် လမ်းကြောင်းများကို ခိုင်မာစေသည်။",
+  36: "Gratitude Chemistry - ကျေးဇူးတင်တတ်သော စိတ်ထားသည် စိုးရိမ်ပူပန်မှုကို လျှော့ချပေးပြီး စိတ်ချမ်းသာမှုကို မြင့်တက်စေသည်။",
+  37: "GABA Receptor Saturation - နက်ရှိုင်းစွာ တွေးတောဆင်ခြင်ခြင်းက စိတ်လှုပ်ရှား တုန်လှုပ်မှုများကို သက်သာစေကာ စိတ်သောကကို ငြိမ်းစေသည်။",
+  38: "Cortical Stimulus Re-indexing - ခက်ခဲသော အခြေအနေများကို အဓိပ္ပာယ်ပြန်လည်ဖွင့်ဆိုခြင်းက ဦးနှောက်အတွင်းပိုင်း မှတ်စုများကို ကောင်းမွန်စွာ နေရာချပေးသည်။",
+  39: "Autonomic Balance - နှာခေါင်းမှတစ်ဆင့် ဖြည်းညှင်းစွာ ရှူသွင်းရှူထုတ်ခြင်းက နှလုံးခုန်နှုန်းကို တွန်းညှိပြီး စိတ်အနားရစနစ်ကို တက်ကြွစေသည်။",
+  40: "Noradrenaline Threshold Training - စိန်ခေါ်မှုများကို ကျော်ဖြတ်ခြင်းက Locus Coeruleus ကို ခိုင်မာစေပြီး စိတ်လှုပ်ရှားစရာ အခြေအနေများကို လွယ်ကူစွာ ကိုင်တွယ်စေနိုင်သည်။",
+  41: "Nucleus Accumbens Stability - ပြင်ပချီးမွမ်းဝေဖန်မှုများအပေါ် သီးခြားရပ်တည်နိုင်ခြင်းက စိတ်ဓာတ်ခိုင်မာမှုကို စဉ်ဆက်မပြတ်လုံခြုံစေသည်။",
+  42: "Cognitive Resource Management - အသေးအဖွဲ ဆုံးဖြတ်ချက်များကို လျှော့ချခြင်းဖြင့် ဦးနှောက်ရှေ့ပိုင်းရှိ ရေဂလူးကို့စ်ကို ပိုမိုထိရောက်စွာ သုံးစွဲစေသည်။",
+  43: "Glutamatergic Excitability Suppression - ကိုယ်စိတ်နှစ်ပါးလုံး ငြိမ်သက်ခြင်းက ဦးနှောက်ပင်ပန်းနွမ်းနယ်ခြင်းနှင့် စိတ်ရှုပ်ထွေးခြင်းများမှ ကာကွယ်ပေးသည်။",
+  44: "De-escalation of Conflict Circuits - ဒေါသတုံ့ပြန်မှုများကို တားဆီးခြင်းက Amygdala ရည်ရွယ်ချက်များကို ပိတ်ဆို့ပြီး ခွဲခြမ်းစိတ်ဖြာနိုင်စွမ်းကို ထိန်းသိမ်းပေးသည်။",
+  45: "Anti-Comparison Adaptation - မနာလိုစိတ်ကို ထိန်းချုပ်ခြင်းက စိတ်ဖိစီးမှုများကို လျှော့ချပေးပြီး နှလုံးနှင့် အစာခြေစနစ်ကို ကျန်းမာစေသည်။",
+  46: "Prefrontal Cortical Integrity - တမင်ထိန်းချုပ်မှုများ ပြုလုပ်ခြင်းဖြင့် ဦးနှောက်ရှေ့ပိုင်းရှိ မီးခိုးရောင်ဆဲလ်ထုထည်ကို မြင့်မားစေသည်။",
+  47: "Dopamine Homeostasis Achievement - စည်းကမ်းဖြင့် နေထိုင်ခြင်းက ဦးနှောက်၏ ဆုလာဘ်လမ်းကြောင်းများကို ကာကွယ်ပေးပြီး ယုံကြည်မှုကို တိုးမြှင့်စေသည်။",
+  48: "Anterior Insula Calm - မဖြစ်သေးသောအဆိုးကို ကြိုမတွေးခြင်းက အာရုံခံစားမှု ဦးနှောက်ပိုင်းကို တည်ငြိမ်အနားရစေသည်။",
+  49: "Vagal Tone Strengthening - သည်းခံခြင်းသည် Vagus အာရုံကြောကို ကောင်းမွန်စေပြီး ကိုယ်ခံစွမ်းအားကို မြှင့်တင်ပေးသည်။",
+  50: "Parietal Lobe Calibration - ပစ္စုပ္ပန်ကို အာရုံစိုက်ခြင်းက အတွေးလွင့်ခြင်းများကို လျှော့ချလျက် လုပ်ဆောင်ချက်များကို သန့်ရှင်းစနစ်ကျစေသည်။",
+  51: "Salience Network Balance - အကဲမဖြတ်ဘဲ သတိတရားဖြင့် စောင့်ကြည့်ခြင်းက တောင့်တမှုနှင့် လုပ်ဆောင်ချက်များကို သီးခြားခွဲထုတ်ပေးသည်။",
+  52: "Dopamine Prediction Overrides - လတ်တလော တွန်းအားများကို သိမြင်ကျော်လွှားခြင်းက ဦးနှောက်မှားယွင်းစနက်များကို ရှောင်ရှားစေသည်။"
+};
+
+function getEnrichedQuote(index: number): Required<Quote> & { category: string; categoryBurmese: string } {
+  const rawQuote = OFF_LINE_WISDOM[index] || OFF_LINE_WISDOM[0];
+  const isBuddhist = rawQuote.teaching.toUpperCase().includes("BUDDHIST");
+  const category = isBuddhist ? "BUDHIST TEACHING" : "STOIC TEACHING";
+  const categoryBurmese = isBuddhist ? "ဗုဒ္ဓဒေသနာတော်" : "တွေးခေါ်ရှင်၏ အဆိုအမိန့်";
+
+  const quoteBurmese = rawQuote.quoteBurmese || MM_QUOTES[rawQuote.id] || rawQuote.quote;
+  const scienceLabelBurmese = rawQuote.scienceLabelBurmese || "ဦးနှောက်နှင့် အာရုံကြောဆိုင်ရာ အကျိုးကျေးဇူး";
+  const scienceFactBurmese = rawQuote.scienceFactBurmese || MM_FACTS[rawQuote.id] || rawQuote.scienceFact;
+
+  return {
+    ...rawQuote,
+    teaching: rawQuote.teaching,
+    quoteBurmese,
+    scienceLabel: rawQuote.scienceLabel,
+    scienceLabelBurmese,
+    scienceFactBurmese,
+    category,
+    categoryBurmese
+  };
+}
+
 function useTheme() {
   const [colorMode, setColorMode] = useState<'light' | 'dark'>(() => {
     const cached = localStorage.getItem('vanguard_theme');
@@ -638,12 +755,30 @@ export default function VanguardCitadelApp() {
     return 'en';
   });
 
+  const [hapticEnabled, setHapticEnabled] = useState<boolean>(() => {
+    const cached = localStorage.getItem('vanguard_haptic_enabled');
+    return cached === null ? true : cached === 'true';
+  });
+
+  const [hapticIntensity, setHapticIntensity] = useState<'low' | 'medium' | 'high'>(() => {
+    const cached = localStorage.getItem('vanguard_haptic_intensity');
+    return (cached as 'low' | 'medium' | 'high') || 'medium';
+  });
+
   const [weekOffset, setWeekOffset] = useState<number>(0);
 
   // Sync language to localStorage
   useEffect(() => {
     localStorage.setItem('vanguard_lang', wisdomLanguage);
   }, [wisdomLanguage]);
+
+  useEffect(() => {
+    localStorage.setItem('vanguard_haptic_enabled', String(hapticEnabled));
+  }, [hapticEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('vanguard_haptic_intensity', hapticIntensity);
+  }, [hapticIntensity]);
 
   // Typewriter effect states for Citadel Wisdom
   const [typedQuote, setTypedQuote] = useState<string>('');
@@ -655,13 +790,13 @@ export default function VanguardCitadelApp() {
     setTypedQuote('');
     setTypedScienceFact('');
 
-    const currentQuote = OFF_LINE_WISDOM[quoteIndex];
-    const targetQuote = (wisdomLanguage === 'my' && currentQuote.quoteBurmese) 
-      ? currentQuote.quoteBurmese 
-      : currentQuote.quote;
-    const targetFact = (wisdomLanguage === 'my' && currentQuote.scienceFactBurmese)
-      ? currentQuote.scienceFactBurmese
-      : currentQuote.scienceFact;
+    const enriched = getEnrichedQuote(quoteIndex);
+    const targetQuote = (wisdomLanguage === 'my' && enriched.quoteBurmese) 
+      ? enriched.quoteBurmese 
+      : enriched.quote;
+    const targetFact = (wisdomLanguage === 'my' && enriched.scienceFactBurmese)
+      ? enriched.scienceFactBurmese
+      : enriched.scienceFact;
 
     let quoteCharIndex = 0;
     let factCharIndex = 0;
@@ -693,6 +828,11 @@ export default function VanguardCitadelApp() {
       clearTimeout(factTimer);
     };
   }, [quoteIndex, wisdomLanguage]);
+
+  const language = wisdomLanguage === 'my' ? 'MM' : 'EN';
+  const currentQuote = React.useMemo(() => {
+    return getEnrichedQuote(quoteIndex);
+  }, [quoteIndex]);
   
   // We center May 2026 by default as requested
   const [calendarYear, setCalendarYear] = useState<number>(2026);
@@ -809,25 +949,52 @@ export default function VanguardCitadelApp() {
     }, 900);
   };
 
+  const triggerHaptic = (type: 'clean' | 'slip' | 'unmarked') => {
+    if (!hapticEnabled) return;
+    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+
+    try {
+      if (hapticIntensity === 'low') {
+        if (type === 'clean') {
+          navigator.vibrate([6, 30, 6]);
+        } else if (type === 'slip') {
+          navigator.vibrate(10);
+        } else {
+          navigator.vibrate(4);
+        }
+      } else if (hapticIntensity === 'high') {
+        if (type === 'clean') {
+          navigator.vibrate([25, 45, 20]);
+        } else if (type === 'slip') {
+          navigator.vibrate(45);
+        } else {
+          navigator.vibrate(15);
+        }
+      } else {
+        // medium
+        if (type === 'clean') {
+          navigator.vibrate([15, 35, 12]);
+        } else if (type === 'slip') {
+          navigator.vibrate(25);
+        } else {
+          navigator.vibrate(8);
+        }
+      }
+    } catch (err) {
+      // Safe fallback
+    }
+  };
+
   const handleToggleHabitCell = (dateStr: string, e: React.MouseEvent<HTMLButtonElement>) => {
     const currentStatus = history[dateStr]?.status;
     
     // Trigger tactile haptic feedback
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      try {
-        if (!currentStatus) {
-          // Success/Pure state: custom crisp double pulse
-          navigator.vibrate([15, 35, 12]);
-        } else if (currentStatus === 'clean') {
-          // Slipping state: slightly heavier warning vibration
-          navigator.vibrate(25);
-        } else {
-          // Returning to unmarked: tiny subtle release vibration
-          navigator.vibrate(8);
-        }
-      } catch (err) {
-        // Safe fallback for browsers/environments that restrict vibrate
-      }
+    if (!currentStatus) {
+      triggerHaptic('clean');
+    } else if (currentStatus === 'clean') {
+      triggerHaptic('slip');
+    } else {
+      triggerHaptic('unmarked');
     }
 
     // Trigger particle reward loop if marking as clean (since no log/slip/deleted transitions back to empty, then pure)
@@ -983,14 +1150,7 @@ export default function VanguardCitadelApp() {
     localStorage.setItem('vanguard_sobriety_start', sobrietyStart.toString());
   }, [sobrietyStart]);
 
-  const [bestStreak, setBestStreak] = useState<number>(() => {
-    const cached = localStorage.getItem('vanguard_best_streak');
-    if (cached) {
-      const val = parseInt(cached, 10);
-      if (!isNaN(val)) return val;
-    }
-    return 8; // Default initial best streak as requested
-  });
+
 
   // Sobriety timer update
   useEffect(() => {
@@ -1046,13 +1206,89 @@ export default function VanguardCitadelApp() {
     return streak;
   }, [history]);
 
-  // Sync bestStreak when currentPureDays or currentStreak increments
-  useEffect(() => {
-    const highestVal = Math.max(currentPureDays, currentStreak);
-    if (highestVal > bestStreak) {
-      setBestStreak(highestVal);
+  // Helper to find the longest consecutive clean streak in history
+  const calculateMaxStreakFromHistory = (historyObj: Record<string, DayLog>) => {
+    const cleanDates = Object.entries(historyObj)
+      .filter(([_, log]) => log?.status === 'clean')
+      .map(([dateStr]) => dateStr)
+      .sort(); // sorted alphabetically YYYY-MM-DD
+
+    if (cleanDates.length === 0) return 0;
+
+    let maxStreak = 0;
+    let currentStreakTemp = 0;
+    let prevTime: number | null = null;
+
+    for (const dateStr of cleanDates) {
+      const parts = dateStr.split('-');
+      const dateObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const currentTime = dateObj.getTime();
+
+      if (prevTime === null) {
+        currentStreakTemp = 1;
+      } else {
+        const diffDays = Math.round((currentTime - prevTime) / 86400000);
+        if (diffDays === 1) {
+          currentStreakTemp++;
+        } else if (diffDays > 0) {
+          currentStreakTemp = 1;
+        }
+      }
+      prevTime = currentTime;
+      if (currentStreakTemp > maxStreak) {
+        maxStreak = currentStreakTemp;
+      }
     }
-  }, [currentPureDays, currentStreak, bestStreak]);
+    return maxStreak;
+  };
+
+  const bestStreak = React.useMemo(() => {
+    const histMax = calculateMaxStreakFromHistory(history);
+    return Math.max(currentPureDays, currentStreak, histMax);
+  }, [currentPureDays, currentStreak, history]);
+
+  const achievedDays = bestStreak;
+
+  // Keep sobrietyStart and currentStreak in sync automatically
+  useEffect(() => {
+    const S = currentStreak;
+    const currentDiff = Date.now() - sobrietyStart;
+    const currentDays = Math.max(0, Math.floor(currentDiff / (1000 * 60 * 60 * 24)));
+    
+    if (currentDays !== S) {
+      if (S === 0) {
+        // Reset sobrietyStart to now since we have no active streak
+        const now = Date.now();
+        if (Math.abs(sobrietyStart - now) > 1000 * 60) {
+          setSobrietyStart(now);
+        }
+      } else {
+        const startObj = new Date(sobrietyStart);
+        const nowObj = new Date();
+        
+        let targetStart = new Date(
+          nowObj.getFullYear(),
+          nowObj.getMonth(),
+          nowObj.getDate() - S,
+          startObj.getHours(),
+          startObj.getMinutes(),
+          startObj.getSeconds(),
+          startObj.getMilliseconds()
+        );
+        
+        if (targetStart.getTime() > Date.now()) {
+          targetStart = new Date(Date.now() - S * 86400000);
+        }
+        
+        const targetTime = targetStart.getTime();
+        if (!isNaN(targetTime)) {
+          if (Math.abs(sobrietyStart - targetTime) > 2000) {
+            setSobrietyStart(targetTime);
+          }
+        }
+      }
+    }
+  }, [currentStreak, sobrietyStart]);
 
   useEffect(() => {
     localStorage.setItem('vanguard_best_streak', bestStreak.toString());
@@ -1179,6 +1415,36 @@ export default function VanguardCitadelApp() {
     const parsed = Date.parse(customStartInput);
     if (!isNaN(parsed)) {
       setSobrietyStart(parsed);
+      
+      // Update calendar history to match the newly selected start date!
+      // Any days between the new start date and today should be marked as 'clean'.
+      setHistory((prev: Record<string, DayLog>) => {
+        const updated = { ...prev };
+        const startDate = new Date(parsed);
+        const endDate = new Date();
+        
+        // Normalize dates to local midnight for comparison/iteration
+        const sDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+        const eDate = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+        
+        const temp = new Date(sDate);
+        while (temp <= eDate) {
+          const yearStr = temp.getFullYear();
+          const monthStr = (temp.getMonth() + 1).toString().padStart(2, '0');
+          const dayStr = temp.getDate().toString().padStart(2, '0');
+          const dateStr = `${yearStr}-${monthStr}-${dayStr}`;
+          
+          if (updated[dateStr]?.status !== 'clean') {
+            updated[dateStr] = {
+              ...updated[dateStr],
+              status: 'clean'
+            };
+          }
+          temp.setDate(temp.getDate() + 1);
+        }
+        return updated;
+      });
+
       setIsSaving(true);
       setBackupStatus("Sanctuary timeline synchronized.");
       setTimeout(() => {
@@ -1223,7 +1489,7 @@ export default function VanguardCitadelApp() {
   return (
     <div 
       id="vanguard-app-root" 
-      className={`min-h-screen font-sans flex flex-col justify-between max-w-md mx-auto antialiased select-none shadow-[0_0_100px_rgba(0,0,0,0.5)] relative transition-colors duration-500 border-x overflow-hidden ${
+      className={`h-screen h-[100dvh] max-h-screen font-sans flex flex-col justify-between max-w-md mx-auto antialiased select-none shadow-[0_0_100px_rgba(0,0,0,0.5)] relative transition-colors duration-500 border-x overflow-hidden ${
         colorMode === 'dark' 
           ? 'bg-[#050505] text-gray-100 border-white/5' 
           : 'bg-neutral-50 text-neutral-800 border-neutral-200'
@@ -1251,19 +1517,43 @@ export default function VanguardCitadelApp() {
             colorMode === 'dark' ? 'text-white/90' : 'text-neutral-600'
           }`}>Vanguard Citadel</span>
         </div>
-        <div className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-[11px] font-mono leading-none transition-all duration-500 ${
-          colorMode === 'dark'
-            ? 'bg-white/10 backdrop-blur-2xl border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.4)] text-gray-100'
-            : 'bg-white border border-neutral-200 shadow-sm text-neutral-800'
-        }`}>
+        <div 
+          id="cyber-capsule-banner" 
+          className={`inline-flex items-center gap-3 px-4 py-1.5 rounded-full text-[11px] leading-none transition-all duration-500 shadow-md ${
+            colorMode === 'dark'
+              ? 'bg-neutral-900/40 backdrop-blur-lg border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] text-gray-100'
+              : 'bg-white/40 backdrop-blur-lg border border-neutral-200/50 shadow-[0_8px_32px_rgba(0,0,0,0.05)] text-neutral-800'
+          }`}
+        >
+          {/* Main Pure Days Metric */}
           <div className="flex items-center gap-1.5">
-            <span className={`w-2 h-2 rounded-full ${activeTheme.dotBg} animate-pulse`} />
+            {/* Pulsing Hardware Glow Indicator */}
+            <div className="relative flex h-2 w-2">
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${activeTheme.progressColorBg}`} />
+              <span className={`relative inline-flex rounded-full h-2 w-2 ${activeTheme.dotBg}`} />
+            </div>
             <span className="font-bold font-sans tracking-wide">{currentPureDays}d Pure</span>
           </div>
-          <span className="opacity-20 text-[9px] font-sans font-bold tracking-tighter ml-1">BEST: {bestStreak}d</span>
-          <span className="opacity-20 mx-0.5">|</span>
-          <Clock className={`w-3.5 h-3.5 stroke-[2] ${colorMode === 'dark' ? 'text-white/60' : 'text-neutral-500'}`} />
-          <span className="font-semibold tracking-tight font-sans">{formatCountdown(currentPureSeconds)}</span>
+
+          {/* Divider */}
+          <span className="w-[1px] h-3.5 bg-black/10 dark:bg-white/10" />
+
+          {/* Best Streak Metric */}
+          <div className="flex items-center gap-1 text-[10px] uppercase font-sans tracking-wider opacity-85">
+            <span className="text-neutral-500 dark:text-neutral-400 font-medium">BEST:</span>
+            <span className={`font-bold font-mono ${activeTheme.textAccent}`}>{bestStreak}d</span>
+          </div>
+
+          {/* Divider */}
+          <span className="w-[1px] h-3.5 bg-black/10 dark:bg-white/10" />
+
+          {/* Running Clock Countdown */}
+          <div className="flex items-center gap-1.5">
+            <Clock className={`w-3.5 h-3.5 stroke-[2] ${colorMode === 'dark' ? 'text-white/40' : 'text-neutral-400'}`} />
+            <span className="font-mono font-medium tracking-wide text-[11px] tabular-nums">
+              {formatCountdown(currentPureSeconds)}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -1537,25 +1827,25 @@ export default function VanguardCitadelApp() {
                 ? 'bg-white/[0.03] backdrop-blur-2xl border border-white/10'
                 : 'bg-white/70 backdrop-blur-md border border-neutral-200'
             }`}>
-              <div className="flex justify-between items-center pb-2 border-b border-dashed border-neutral-850/10 dark:border-white/5">
-                <span className={`text-[10px] font-bold tracking-widest uppercase ${activeTheme.textAccentMuted}`}>Citadel Mastery Wisdom</span>
-                <div className="flex items-center gap-3">
-                  {OFF_LINE_WISDOM[quoteIndex].quoteBurmese && (
-                    <button 
-                      onClick={() => setWisdomLanguage(prev => prev === 'en' ? 'my' : 'en')}
-                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded transition-all duration-300 border ${
-                        wisdomLanguage === 'my'
-                          ? colorMode === 'dark' ? 'bg-amber-400 text-black border-amber-400' : 'bg-amber-600 text-white border-amber-600'
-                          : colorMode === 'dark' ? 'bg-transparent text-gray-500 border-white/10 hover:text-gray-300' : 'bg-transparent text-neutral-400 border-neutral-200 hover:text-neutral-600'
-                      }`}
-                    >
-                      {wisdomLanguage === 'en' ? 'EN / MM' : 'MM / EN'}
-                    </button>
-                  )}
+              <div className="flex justify-between items-center pb-2 border-b border-dashed border-neutral-850/10 dark:border-white/5 mb-3">
+                <span className={`text-[10px] font-bold tracking-widest uppercase ${activeTheme.textAccentMuted}`}>
+                  {language === 'MM' ? 'Citadel ဉာဏ်ပညာတော်စု' : 'Citadel Mastery Wisdom'}
+                </span>
+                <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                  <button 
+                    onClick={() => setWisdomLanguage(prev => prev === 'en' ? 'my' : 'en')}
+                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded transition-all duration-300 border ${
+                      wisdomLanguage === 'my'
+                        ? colorMode === 'dark' ? 'bg-amber-400 text-black border-amber-400' : 'bg-amber-600 text-white border-amber-600'
+                        : colorMode === 'dark' ? 'bg-transparent text-gray-500 border-white/10 hover:text-gray-300' : 'bg-transparent text-neutral-400 border-neutral-200 hover:text-neutral-600'
+                    }`}
+                  >
+                    {wisdomLanguage === 'en' ? 'EN / MM' : 'MM / EN'}
+                  </button>
                   <button 
                     onClick={() => setQuoteIndex((prev: number) => (prev + 1) % OFF_LINE_WISDOM.length)}
-                    className={`hover:${activeTheme.textAccent} active:rotate-180 transition-all duration-300 ${
-                      colorMode === 'dark' ? 'text-gray-505 hover:text-white' : 'text-neutral-450 hover:text-neutral-900'
+                    className={`hover:${activeTheme.textAccent} active:rotate-180 transition-all duration-300 flex items-center justify-center p-1 rounded-md ${
+                      colorMode === 'dark' ? 'text-gray-400 hover:text-white' : 'text-neutral-500 hover:text-neutral-900'
                     }`}
                     aria-label="Cycle quotes"
                   >
@@ -1564,7 +1854,7 @@ export default function VanguardCitadelApp() {
                 </div>
               </div>
 
-              {/* Buddhist Section (Interactive quote text area) */}
+              {/* Buddhist/Stoic Section (Interactive quote text area) */}
               <div 
                 onClick={() => setIsScienceExpanded(prev => !prev)}
                 className={`group cursor-pointer rounded-xl p-3.5 -mx-3.5 -my-2 transition-all duration-300 select-none ${
@@ -1572,13 +1862,13 @@ export default function VanguardCitadelApp() {
                     ? 'hover:bg-white/5 active:bg-white/10' 
                     : 'hover:bg-neutral-100/50 active:bg-neutral-100 shadow-sm border border-transparent hover:border-neutral-200/40'
                 }`}
-                title="Tap to reveal scientific neurobiological benefit"
+                title={language === 'MM' ? 'ဦးနှောက်နှင့် အာရုံကြောဆိုင်ရာ အကျိုးကျေးဇူးကို ကြည့်ရန်နှိပ်ပါ' : 'Tap to reveal scientific neurobiological benefit'}
               >
-                <div className="flex justify-between items-center gap-2 mb-2">
-                  <span className={`text-[9px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-full uppercase ${
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2.5 mb-2.5 pb-2 sm:pb-0 border-b border-dashed border-neutral-200/10 sm:border-0">
+                  <span className={`self-start text-[9px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-full uppercase ${
                     colorMode === 'dark' ? 'bg-amber-950/30 text-amber-400 border border-amber-900/40' : 'bg-amber-50 text-amber-700 border border-amber-200'
                   }`}>
-                    {OFF_LINE_WISDOM[quoteIndex].teaching}
+                    {language === 'MM' ? currentQuote.categoryBurmese : currentQuote.category}
                   </span>
                   
                   {/* Elegant interactive cue indicator */}
@@ -1587,12 +1877,12 @@ export default function VanguardCitadelApp() {
                       ? colorMode === 'dark' ? 'text-emerald-400/90' : 'text-emerald-600'
                       : colorMode === 'dark' ? 'text-neutral-500 group-hover:text-amber-400' : 'text-neutral-450 group-hover:text-amber-600'
                   }`}>
-                    <span className="text-[8.5px] font-sans opacity-60 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden text-ellipsis max-w-[140px] sm:max-w-none">
+                    <span className="text-[8.5px] font-sans opacity-70 group-hover:opacity-100 transition-opacity duration-300 whitespace-normal leading-normal">
                       {isScienceExpanded 
-                        ? (wisdomLanguage === 'my' ? "ပြန်ပိတ်ရန် နှိပ်ပါ" : "Hide science fact") 
-                        : (wisdomLanguage === 'my' ? "ဦးနှောက်နှင့် အာရုံကြောဆိုင်ရာ အကျိုးကျေးဇူးကို ကြည့်ရန်နှိပ်ပါ" : "Tap for science truth")}
+                        ? (language === 'MM' ? "ပြန်ပိတ်ရန်" : "Hide science fact") 
+                        : (language === 'MM' ? "ဦးနှောက်နှင့် အာရုံကြောဆိုင်ရာ အကျိုးကျေးဇူးကို ကြည့်ရန်နှိပ်ပါ" : "Tap for science truth")}
                     </span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isScienceExpanded ? 'rotate-180' : 'rotate-0'}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 flex-shrink-0 transition-transform duration-300 ${isScienceExpanded ? 'rotate-180' : 'rotate-0'}`} />
                   </div>
                 </div>
 
@@ -1601,7 +1891,7 @@ export default function VanguardCitadelApp() {
                     colorMode === 'dark' ? 'text-gray-300' : 'text-neutral-800'
                   }`}>
                     {typedQuote}
-                    {typedQuote.length < OFF_LINE_WISDOM[quoteIndex].quote.length && (
+                    {typedQuote.length < (language === 'MM' ? (currentQuote.quoteBurmese || '').length : currentQuote.quote.length) && (
                       <span className="inline-block w-1 h-3 bg-amber-400 ml-0.5 animate-pulse align-middle" />
                     )}
                   </p>
@@ -1622,9 +1912,7 @@ export default function VanguardCitadelApp() {
                       <span className={`text-[9px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-full uppercase ${
                         colorMode === 'dark' ? 'bg-emerald-950/30 text-emerald-400 border border-emerald-900/40' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                       }`}>
-                        {(wisdomLanguage === 'my' && OFF_LINE_WISDOM[quoteIndex].scienceLabelBurmese) 
-                          ? OFF_LINE_WISDOM[quoteIndex].scienceLabelBurmese 
-                          : OFF_LINE_WISDOM[quoteIndex].scienceLabel}
+                        {language === 'MM' ? currentQuote.scienceLabelBurmese : currentQuote.scienceLabel}
                       </span>
                     </div>
                     <div className="min-h-[80px] sm:min-h-[60px]">
@@ -1632,7 +1920,7 @@ export default function VanguardCitadelApp() {
                         colorMode === 'dark' ? 'text-gray-400' : 'text-neutral-650'
                       }`}>
                         {typedScienceFact}
-                        {typedScienceFact.length < ((wisdomLanguage === 'my' && OFF_LINE_WISDOM[quoteIndex].scienceFactBurmese) ? OFF_LINE_WISDOM[quoteIndex].scienceFactBurmese.length : OFF_LINE_WISDOM[quoteIndex].scienceFact.length) && (
+                        {typedScienceFact.length < (language === 'MM' ? (currentQuote.scienceFactBurmese || '').length : currentQuote.scienceFact.length) && (
                           <span className="inline-block w-1 h-3 bg-emerald-400 ml-0.5 animate-pulse align-middle" />
                         )}
                       </p>
@@ -1943,12 +2231,12 @@ export default function VanguardCitadelApp() {
             </div>
 
             {[
-              { id: "1d", title: "First Step", desc: "Conquer your initial 24 hours Setup", days: 1, unlocked: currentPureDays >= 1 },
-              { id: "3d", title: "Three Pillars", desc: "Maintain conscious presence for 3 Days", days: 3, unlocked: currentPureDays >= 3 },
-              { id: "7d", title: "One Week Vanguard", desc: "Protect your inner thoughts for 7 Days", days: 7, unlocked: currentPureDays >= 7 },
-              { id: "14d", title: "Fortress of Solitude", desc: "Achieve complete sensory stillness (14 Days)", days: 14, unlocked: currentPureDays >= 14 },
-              { id: "30d", title: "Citadel Overlord", desc: "Command complete focus for 30 consecutive days", days: 30, unlocked: currentPureDays >= 30 },
-              { id: "90d", title: "Archon Sovereign", desc: "Transform your habits and achieve absolute mastery", days: 90, unlocked: currentPureDays >= 90 }
+              { id: "1d", title: "First Step", desc: "Conquer your initial 24 hours Setup", days: 1, unlocked: achievedDays >= 1 },
+              { id: "3d", title: "Three Pillars", desc: "Maintain conscious presence for 3 Days", days: 3, unlocked: achievedDays >= 3 },
+              { id: "7d", title: "One Week Vanguard", desc: "Protect your inner thoughts for 7 Days", days: 7, unlocked: achievedDays >= 7 },
+              { id: "14d", title: "Fortress of Solitude", desc: "Achieve complete sensory stillness (14 Days)", days: 14, unlocked: achievedDays >= 14 },
+              { id: "30d", title: "Citadel Overlord", desc: "Command complete focus for 30 consecutive days", days: 30, unlocked: achievedDays >= 30 },
+              { id: "90d", title: "Archon Sovereign", desc: "Transform your habits and achieve absolute mastery", days: 90, unlocked: achievedDays >= 90 }
             ].map(achievement => (
               <div 
                 key={achievement.id}
@@ -1989,11 +2277,11 @@ export default function VanguardCitadelApp() {
                       <div className="mt-1 flex items-center gap-1">
                         <div className={`w-16 h-1 rounded-full overflow-hidden ${colorMode === 'dark' ? 'bg-neutral-900' : 'bg-neutral-200'}`}>
                           <div 
-                            style={{ width: `${Math.min(100, Math.round((currentPureDays / achievement.days) * 100))}%` }}
+                            style={{ width: `${Math.min(100, Math.round((achievedDays / achievement.days) * 100))}%` }}
                             className={`h-full ${activeTheme.progressColorBg}`}
                           />
                         </div>
-                        <span className="text-[8px] text-gray-500">{currentPureDays}/{achievement.days} days</span>
+                        <span className="text-[8px] text-gray-500">{achievedDays}/{achievement.days} days</span>
                       </div>
                     )}
                   </div>
@@ -2039,7 +2327,7 @@ export default function VanguardCitadelApp() {
                   <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${
                     colorMode === 'dark' ? 'bg-amber-950/40 text-amber-400' : 'bg-amber-50 text-amber-700'
                   }`}>
-                    LEVEL {currentPureDays >= 30 ? 3 : (currentPureDays >= 7 ? 2 : 1)}
+                    LEVEL {achievedDays >= 30 ? 3 : (achievedDays >= 7 ? 2 : 1)}
                   </span>
                   <span className="text-[9px] text-neutral-500 uppercase tracking-tighter opacity-60">Session Validated</span>
                 </div>
@@ -2149,12 +2437,105 @@ export default function VanguardCitadelApp() {
                   </button>
                   <button 
                     onClick={resetSobrietyToNow}
-                    className="flex-1 py-3 border border-rose-950/60 bg-rose-950/20 hover:bg-rose-950/40 text-rose-450 rounded-xl text-[10px] font-bold tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
+                    className="flex-1 py-3 border border-rose-950/60 bg-rose-950/20 hover:bg-rose-950/40 text-rose-455 rounded-xl text-[10px] font-bold tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
                   >
                     <AlertTriangle className="w-3.5 h-3.5" /> Start Now
                   </button>
                 </div>
               </div>
+            </div>
+
+            {/* HAPTIC / TACTILE FEEDBACK CONFIGURATION CARD */}
+            <div className={`rounded-3xl p-6 space-y-5 transition-all duration-500 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] ${
+              colorMode === 'dark'
+                ? 'bg-white/[0.03] backdrop-blur-2xl border border-white/10'
+                : 'bg-white/70 backdrop-blur-md border border-neutral-200'
+            }`}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Activity className={`w-3.5 h-3.5 ${activeTheme.textAccent}`} />
+                  <span className={`text-[10px] font-bold tracking-[0.2em] uppercase ${
+                    colorMode === 'dark' ? 'text-white/80' : 'text-neutral-500'
+                  }`}>
+                    {language === 'MM' ? 'တုန်ခါမှုဆိုင်ရာ စနစ်များ' : 'Tactile Feedback'}
+                  </span>
+                </div>
+                
+                {/* Enable/Disable Toggle Switch */}
+                <button
+                  onClick={() => {
+                    const nextVal = !hapticEnabled;
+                    setHapticEnabled(nextVal);
+                    if (nextVal) {
+                      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                        try {
+                          navigator.vibrate(12);
+                        } catch (e) {}
+                      }
+                    }
+                  }}
+                  className={`w-9 h-5 rounded-full p-0.5 transition-all duration-300 relative cursor-pointer ${
+                    hapticEnabled 
+                      ? colorMode === 'dark' ? 'bg-amber-400' : 'bg-amber-600'
+                      : colorMode === 'dark' ? 'bg-neutral-800' : 'bg-neutral-200'
+                  }`}
+                  aria-label="Toggle haptic feedback"
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white transition-all duration-300 shadow-sm ${
+                    hapticEnabled ? 'translate-x-[16px]' : 'translate-x-0'
+                  }`} />
+                </button>
+              </div>
+
+              {hapticEnabled && (
+                <div className="space-y-3 animate-fadeIn">
+                  <div className="text-[10px] uppercase font-bold tracking-wider opacity-60 text-left">
+                    {language === 'MM' ? 'တုန်ခါမှု အရှိန်အဝါ' : 'Vibration Intensity'}
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(['low', 'medium', 'high'] as const).map((intensity) => {
+                      const isSelected = hapticIntensity === intensity;
+                      
+                      const label = intensity === 'low' 
+                        ? (language === 'MM' ? 'နိမ့်' : 'LOW')
+                        : intensity === 'medium'
+                          ? (language === 'MM' ? 'လတ်' : 'MED')
+                          : (language === 'MM' ? 'မြင့်' : 'HIGH');
+
+                      return (
+                        <button
+                          key={intensity}
+                          onClick={() => {
+                            setHapticIntensity(intensity);
+                            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                              try {
+                                if (intensity === 'low') {
+                                  navigator.vibrate(5);
+                                } else if (intensity === 'medium') {
+                                  navigator.vibrate(15);
+                                } else {
+                                  navigator.vibrate(30);
+                                }
+                              } catch (e) {}
+                            }
+                          }}
+                          className={`py-2 rounded-xl border text-[9px] font-bold tracking-widest transition-all duration-300 cursor-pointer flex items-center justify-center ${
+                            isSelected 
+                              ? colorMode === 'dark'
+                                ? 'bg-amber-400/10 border-amber-400 text-amber-400'
+                                : 'bg-amber-50/70 border-amber-600 text-amber-700'
+                              : colorMode === 'dark'
+                                ? 'bg-transparent border-white/5 text-neutral-500 hover:text-neutral-300'
+                                : 'bg-transparent border-neutral-200 text-neutral-450 hover:text-neutral-700'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* INTERACTIVE ACTION ROWS */}
@@ -2166,18 +2547,18 @@ export default function VanguardCitadelApp() {
               <div className="flex flex-col">
                 <button
                   onClick={clearDatabase}
-                  className={`flex items-center justify-between p-4.5 group cursor-pointer transition-all duration-300 ${
+                  className={`flex items-center justify-between p-5 group cursor-pointer transition-all duration-300 ${
                     colorMode === 'dark' ? 'hover:bg-red-950/20' : 'hover:bg-rose-50/50'
                   }`}
                 >
-                  <div className="flex items-center gap-4">
-                    <Trash className="w-4 h-4 text-rose-500 group-hover:scale-110 transition-transform" />
-                    <div>
-                      <span className={`text-[11px] font-bold block ${colorMode === 'dark' ? 'text-rose-400/80' : 'text-rose-600'}`}>Clear Sanctuary History</span>
-                      <span className="text-[9px] text-neutral-500/60 uppercase tracking-widest mt-0.5">Permanent Wipe</span>
+                  <div className="flex items-center gap-4 overflow-hidden">
+                    <Trash className="w-4 h-4 flex-shrink-0 text-rose-500 group-hover:scale-110 transition-transform" />
+                    <div className="text-left overflow-hidden">
+                      <span className={`text-[11px] font-bold block truncate ${colorMode === 'dark' ? 'text-rose-400/80' : 'text-rose-600'}`}>Clear History</span>
+                      <span className="text-[9px] text-neutral-500/60 uppercase tracking-widest mt-0.5 block truncate">Permanent Wipe</span>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-neutral-500 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-3.5 h-3.5 flex-shrink-0 text-neutral-500 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
             </div>
